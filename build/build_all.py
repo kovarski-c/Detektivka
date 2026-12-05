@@ -1121,6 +1121,63 @@ def checks():
     chk("chodbu hlídá kamera 2, nikdo neprojde zadarmo",
         S.sees(G, cam2, pass_["x"], chodba["y"] + chodba["h"] / 2))
 
+    # 10c) dveře: mapa musí dát chodit. Kde jsou dveře nakreslené, tam i vedou,
+    # za zdí musí být další místnost (nebo volné nebe u hlavního vchodu a branky)
+    doors, R = G["doors"], G["R"]
+    bx0, by0 = G["gx0"], G["gy0"]
+    bx1, by1 = G["gx0"] + 6 * G["cw"], G["gy0"] + 5 * G["chh"]
+
+    def room_at(px, py, skip=None):
+        return [n for n, r in R.items() if n != skip
+                and r["x"] < px < r["x"] + r["w"] and r["y"] < py < r["y"] + r["h"]]
+
+    def out_in_space(px, py):
+        return not (bx0 <= px <= bx1 and by0 <= py <= by1)
+
+    def sides(d):
+        """Vektor mířící DO místnosti; ven ze zdi je jeho opak."""
+        iy = 1 if d["side"] == "n" else -1
+        ix = 1 if d["side"] == "w" else -1
+        return (0, iy * 3) if d["o"] == "h" else (ix * 3, 0)
+
+    chk("každá místnost (kromě chodby) má dveře",
+        {d["room"] for d in doors} >= set(R) - {"CHODBA"},
+        str(sorted(set(R) - {"CHODBA"} - {d["room"] for d in doors})))
+    volne = []
+    for d in doors:
+        dx, dy = sides(d)
+        r = R[d["room"]]
+        dovnitr = (r["x"] + 1 < d["x"] + dx < r["x"] + r["w"] - 1
+                   and r["y"] + 1 < d["y"] + dy < r["y"] + r["h"] - 1)
+        za_zdi = room_at(d["x"] - dx, d["y"] - dy, skip=d["room"])
+        if not dovnitr or not (za_zdi or out_in_space(d["x"] - dx, d["y"] - dy)):
+            volne.append(f"{d['room']}/{d['side']}")
+    chk("každé dveře sedí na zdi a za zdí je další místnost nebo venku",
+        not volne, str(volne))
+    jedny = {s: [d for d in doors if d["room"] == s]
+             for s in ("SÁL 1", "SÁL 2", "SÁL 3", "DÍLNA", "KANCELÁŘ")}
+
+    def za_zdi(d):
+        dx, dy = sides(d)
+        return room_at(d["x"] - dx, d["y"] - dy, skip=d["room"])
+
+    chk("sály i kancelář mají jedny jediné dveře, a to do chodby",
+        all(len(v) == 1 and za_zdi(v[0]) == ["CHODBA"] for v in jedny.values()),
+        str({k: (len(v), za_zdi(v[0]) if v else None) for k, v in jedny.items()}))
+    branka = [d for d in doors if d["kind"] == "gate"]
+    cam4 = [c for c in G["cams"] if c["n"] == 4][0]
+    chk("hlavní vchod i branka jsou ve vnější zdi budovy",
+        len(branka) == 1 and out_in_space(branka[0]["x"], branka[0]["y"] + 4),
+        f"{len(branka)} branky")
+    chk("u branky je kamera 4 — aby snímek 19:41 mohl vzniknout",
+        len(branka) == 1 and S.sees(G, cam4, branka[0]["x"], branka[0]["y"]))
+    dveře_kamery2 = [d for d in jedny["SÁL 3"] if S.sees(G, cam2, d["x"], d["y"])]
+    chk("dveře sálu 3 do chodby vidí kamera 2", len(dveře_kamery2) == 1)
+    do_kouta = [d["room"] for d in doors
+                if blind["x"] < d["x"] < blind["x"] + blind["w"]
+                and blind["y"] < d["y"] < blind["y"] + blind["h"]]
+    chk("žábné dveře nevedou do slepého koutu", not do_kouta, str(do_kouta))
+
     # 11) snímky se tisknou v jiném pořadí, než bylo natočeno
     chk("DISPLAY je permutace všech snímků",
         sorted(DISPLAY) == list(range(len(D.CAMERAS))), str(DISPLAY))

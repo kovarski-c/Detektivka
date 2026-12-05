@@ -726,10 +726,10 @@ def map_geom(w=560, h=372):
     room(4.9, 1.8, 1.1, 1.65, "DÍLNA", "háček s klíči")
     room(0, 3.45, 1.7, 1.55, "KOTELNA", "")
     room(1.7, 3.45, 1.5, 1.55, "SKLAD", "")
-    room(3.2, 3.45, 1.7, 1.55, "ZAHRADA", "branka")
+    room(3.2, 3.45, 1.7, 1.55, "ZAHRADA")
     room(4.9, 3.45, 1.1, 1.55, "SKLEP", "")
 
-    s3, satna, chodba = R["SÁL 3"], R["ŠATNA"], R["CHODBA"]
+    s3, satna, chodba, zahrada = R["SÁL 3"], R["ŠATNA"], R["CHODBA"], R["ZAHRADA"]
     # vitrína nízko ve sále, aby název místnosti zůstal čitelný
     vit = dict(x=s3["x"] + s3["w"] * 0.28, y=s3["y"] + s3["h"] * 0.56, w=30, h=20)
     vit["cx"], vit["cy"] = vit["x"] + vit["w"] / 2, vit["y"] + vit["h"] / 2
@@ -743,6 +743,34 @@ def map_geom(w=560, h=372):
     # (dveře musí zůstat uvnitř slepého koutu i uvnitř šatny)
     dx = min(max(blind["cx"], satna["x"] + 8), satna["x"] + satna["w"] - 8)
     passage = dict(x=dx, y_top=satna["y"] + satna["h"], y_bot=s3["y"] + 4)
+    # dveře: každá místnost musí mít východ a každé dveře musí sedět PŘÍMO NA ZDI
+    # dvou místností (nebo na vnější zdi budovy — tam jen hlavní vchod a branka).
+    # At = zlomek délky stěny, v níž dveře sedí.
+    doors = []
+
+    def door(room, side, at, kind="door", w=24):
+        r = R[room]
+        if side in "ns":
+            d = dict(x=r["x"] + r["w"] * at, w=w, o="h")
+            d["y"] = r["y"] if side == "n" else r["y"] + r["h"]
+        else:
+            d = dict(y=r["y"] + r["h"] * at, w=w, o="v")
+            d["x"] = r["x"] if side == "w" else r["x"] + r["w"]
+        d.update(kind=kind, room=room, side=side)
+        doors.append(d)
+
+    door("POKLADNA", "w", 0.62)                       # hlavní vchod = zámek 1
+    door("POKLADNA", "s", 0.80)                       # a jedny dveře vedou do chodby
+    door("KAVÁRNA", "s", 0.50)
+    door("ŠATNA", "s", 0.35)                          # jedny do chodby, dvířka do mezipatří má zvlášť
+    door("KANCELÁŘ", "s", 0.50)                       # jedny jediné, a ty hlídá kamera 2
+    for sale, at in (("SÁL 1", 0.55), ("SÁL 2", 0.50), ("SÁL 3", 0.35), ("DÍLNA", 0.50)):
+        door(sale, "n", at)                           # každá hala má JEDNY dveře, a to do chodby
+    door("KOTELNA", "n", 0.50)
+    door("SKLAD", "n", 0.45)
+    door("SKLEP", "n", 0.50)
+    door("ZAHRADA", "s", 0.25, kind="gate", w=28)     # branka = zámek 2, hlídá ji kamera 4
+
     # kamery: každá je v rohové míse místnosti `inroom` a vidí jen do ní
     cams = [
         dict(n=1, inroom="SÁL 3", x=s3["x"] + 9, y=s3["y"] + s3["h"] * 0.18,
@@ -750,11 +778,13 @@ def map_geom(w=560, h=372):
         dict(n=2, inroom="CHODBA", x=gx0 + 3 * cw, y=chodba["y"] + chodba["h"] * 0.5,
              a0=0, spread=132, r=230),
         dict(n=3, inroom="POKLADNA", x=gx0 + 9, y=gy0 + 7, a0=48, spread=82, r=104),
-        dict(n=4, inroom="ZAHRADA", x=gx0 + 4.5 * cw, y=gy0 + 4.85 * chh,
-             a0=-125, spread=90, r=118),
+        # kamera 4 sedí v severním rohu zahrady a hledí k brance — aby u ní fakticky
+        # byla (viz fakt 19:41, že u branky prošel jen pes)
+        dict(n=4, inroom="ZAHRADA", x=zahrada["x"] + zahrada["w"] - 10,
+             y=zahrada["y"] + 10, a0=139, spread=95, r=172),
     ]
     return dict(R=R, gx0=gx0, gy0=gy0, cw=cw, chh=chh, w=w, h=h, vit=vit,
-                plaque=plaque, blind=blind, passage=passage, cams=cams,
+                plaque=plaque, blind=blind, passage=passage, cams=cams, doors=doors,
                 okno=dict(x=gx0 + 3.55 * cw, y=s3["y"] + s3["h"], w=cw * 0.85))
 
 
@@ -783,6 +813,14 @@ def room_coord(G, name):
     cx = (r["x"] + r["w"] / 2 - G["gx0"]) / G["cw"]
     cy = (r["y"] + r["h"] / 2 - G["gy0"]) / G["chh"]
     return "ABCDEF"[min(5, int(cx))] + str(min(5, int(cy) + 1))
+
+
+def _arc(cx, cy, rad, a_from, a_to, n=14):
+    """Čtvrtkruh jako lomená čára — žádná hádanka kolem sweep flagu SVG."""
+    step = (a_to - a_from) / n
+    pts = [(cx + rad * math.cos(math.radians(a_from + step * i)),
+            cy + rad * math.sin(math.radians(a_from + step * i))) for i in range(n + 1)]
+    return "M" + " L".join(f"{_r(px)} {_r(py)}" for px, py in pts)
 
 
 def chateau_map(w=560, h=372):
@@ -836,6 +874,49 @@ def chateau_map(w=560, h=372):
     ok = G["okno"]
     b.append(f'<path d="M{_r(ok["x"])} {_r(ok["y"])} h{_r(ok["w"])}" stroke="{INK}" stroke-width="6"/>')
     b.append(txt(ok["x"] + ok["w"] / 2, ok["y"] + 13, "OKNO", size=9, weight="bold"))
+    # 3b) dveře: ve zdi je vyříznutá mezera, list ukazuje, kterým směrem se otevírá
+    for d in G["doors"]:
+        hw, ww = d["w"] / 2, d["w"]
+        iy = 1 if d["side"] == "n" else -1        # směr DO místnosti (severná zeď je nad ní)
+        ix = 1 if d["side"] == "w" else -1
+        if d["o"] == "h":
+            x0, x1, yy = d["x"] - hw, d["x"] + hw, d["y"]
+            out = [f'<rect x="{_r(x0 - 1.8)}" y="{_r(yy - 3.4)}" '
+                   f'width="{_r(ww + 3.6)}" height="6.8" fill="{PAPER}"/>']
+            posts = [f'<circle cx="{_r(e)}" cy="{_r(yy)}" r="1.7" fill="{INK}"/>'
+                     for e in (x0, x1)]
+            if d["kind"] == "gate":               # branka = dvě křídla, otevírá se ven
+                o = -iy
+                out.append(f'<path d="M{_r(x0)} {_r(yy)} V{_r(yy + o * ww * 0.45)} '
+                           f'M{_r(x1)} {_r(yy)} V{_r(yy + o * ww * 0.45)}" stroke="{INK}" '
+                           f'stroke-width="1.9" stroke-linecap="round"/>')
+            else:
+                out.append(f'<path d="M{_r(x0)} {_r(yy)} V{_r(yy + iy * ww)}" '
+                           f'stroke="{INK}" stroke-width="1.9" stroke-linecap="round"/>')
+                out.append(f'<path d="{_arc(x0, yy, ww, 90 if iy > 0 else -90, 0)}" '
+                           f'{_g(sw=0.9, op=0.7)}/>')
+        else:
+            y0, y1, xx = d["y"] - hw, d["y"] + hw, d["x"]
+            out = [f'<rect x="{_r(xx - 3.4)}" y="{_r(y0 - 1.8)}" width="6.8" '
+                   f'height="{_r(ww + 3.6)}" fill="{PAPER}"/>']
+            posts = [f'<circle cx="{_r(xx)}" cy="{_r(e)}" r="1.7" fill="{INK}"/>'
+                     for e in (y0, y1)]
+            if d["kind"] == "gate":
+                o = -ix
+                out.append(f'<path d="M{_r(xx)} {_r(y0)} H{_r(xx + o * ww * 0.45)} '
+                           f'M{_r(xx)} {_r(y1)} H{_r(xx + o * ww * 0.45)}" stroke="{INK}" '
+                           f'stroke-width="1.9" stroke-linecap="round"/>')
+            else:
+                out.append(f'<path d="M{_r(xx)} {_r(y0)} H{_r(xx + ix * ww)}" '
+                           f'stroke="{INK}" stroke-width="1.9" stroke-linecap="round"/>')
+                out.append(f'<path d="{_arc(xx, y0, ww, 0 if ix > 0 else 180, 90)}" '
+                           f'{_g(sw=0.9, op=0.7)}/>')
+        b.append("".join(out + posts))
+        if d["kind"] == "gate":
+            # popisek DOvnitř (křídla se otevírají ven, tam by si liboval)
+            gy = d["y"] + (-10 if d["side"] == "s" else 14) if d["o"] == "h" else d["y"]
+            gx = d["x"] if d["o"] == "h" else d["x"] + (-14 if d["side"] == "e" else 14)
+            b.append(txt(gx, gy, "BRANKA", size=8, weight="bold"))
     # 4) mezipatří: dvířka ze slepého koutu vedou ZA ZDÍ chodby do podlahy
     #    šatny. Chodbou se neprochází, proto kameře 2 nikdo nezavadí.
     p = G["passage"]

@@ -14,7 +14,7 @@ který se otevře v prohlížeči a vytiskne.
 python3 build/build_all.py
 ```
 
-Příkaz nejdřív napíše kontrolu případu (39 testů, viz níže) a do `dist/`
+Příkaz nejdřív napíše kontrolu případu (46 testů, viz níže) a do `dist/`
 zapíše dva soubory:
 
 | soubor | co to je |
@@ -69,7 +69,7 @@ Devět stop se skládá v jeden celek, ta desátá je podpis dítěte.
 ## Kontroly
 
 `build_all.py` skončí textem `PŘÍPAD JE KONZISTENTNÍ` a nulovým návratovým
-kódem jen tehdy, když projde všech 39 testů. Mimo jiné kontroluje, že:
+kódem jen tehdy, když projde všech 46 testů. Mimo jiné kontroluje, že:
 
 * přesmyčky jsou skutečné přesmyčky (stejná písmena, ne jen podobná slova),
 * draťový panel se luští na `SOBOTA K BRÁNA` i s přepálenými svorkami,
@@ -81,6 +81,10 @@ kódem jen tehdy, když projde všech 39 testů. Mimo jiné kontroluje, že:
 * slepý kout na mapě nevidí žádná kamera, zatímco vitrínu kamera 1 vidí;
   dvířka mezipatří leží uvnitř slepého koutu a neotvírají se do chodby,
   kterou hlídá kamera 2,
+* půdorys má dveře v každé místnosti a každé z nich sedí na zdi, za níž je
+  další místnost nebo volné nebe; sály i kancelář mají jedny jediné dveře,
+  a to do chodby, u zahradní branky stojí kamera 4 a do slepého koutu
+  nevedou žádné dveře kromě těch skrytých,
 * pravítko u skvrn i skvrny samotné vzešly z jednoho měřítka, takže se dají
   změřit pravítkem přímo na papíře,
 * zrcadlový snímek má v datech skutečný čas, ale na papíře se tiskne jinde,
