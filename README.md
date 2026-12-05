@@ -22,6 +22,12 @@ zapíše dva soubory:
 | `dist/Pracovni_listy_Zlata_husa.html` | 10 listů pro dítě, k vytištění |
 | `dist/Reseni_a_rudova_prirucka.html` | řešení pro dospělého, k nahlédnutí |
 
+Oba dva soubory jsou v repozitáři také uložené, takže když chcete jen tisknout,
+stačí je stáhnout a otevřít lokálně — Python na to nepotřebujete. Na GitHubu si je
+stáhněte přes `Raw` (nebo celý repozitář `git clone`), protože otevření souboru přímo na
+github.com vám ukáže jen zdrojový kód, ne listy. Spouštět generátor se vyplatí
+ve chvíli, kdy si případ upravujete po svém.
+
 Otevřít HTML v prohlížeči → `Ctrl+P` → formát A4, okraje „Žádné“, měřítko
 100 %, vypnuté hlavičky a patičky prohlížeče. Na jedné stránce je jeden list,
 barvy jsou jen černá a bílá (stačí kazeta s černou). Kdyby se přece jen něco

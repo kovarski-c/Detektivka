@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Řešení — případ č. 13 ZLATÁ HUSA</title><style>
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#dedede;color:#111;
+  font-family:'Trebuchet MS','DejaVu Sans',Verdana,sans-serif;font-size:10.2pt;line-height:1.33}
+.page{width:210mm;height:295.5mm;background:#fff;margin:6mm auto;padding:8mm 10mm 5mm;
+  position:relative;overflow:hidden;page-break-after:always;display:flex;flex-direction:column;
+  box-shadow:0 1px 10px #0004}
+@media print{body{background:#fff}.page{margin:0;box-shadow:none}}
+.ph{display:flex;align-items:flex-end;gap:4mm;border-bottom:2.4pt solid #111;padding-bottom:1.4mm}
+.ph .sh{width:13mm;flex:0 0 13mm}.ph .pht{flex:1}
+.ph .case{font-size:7.4pt;letter-spacing:.17em;font-weight:bold}
+.ph h2{margin:.3mm 0 0;font-size:18pt;line-height:1;text-transform:uppercase;letter-spacing:-.015em}
+.ph .phr{text-align:right;font-size:7.6pt}
+.ph .fill{margin-bottom:1.4mm}
+.ph .fill i{display:inline-block;width:24mm;border-bottom:1pt dotted #666}
+.ph .fill i:not(:empty){border-bottom:none;font-style:normal;font-weight:bold}
+.body{flex:1;padding-top:2.4mm;min-height:0}
+.pf{display:flex;align-items:center;gap:4mm;border-top:1.2pt solid #111;padding-top:1.2mm;margin-top:1.6mm}
+.pfoot{flex:1;font-size:7pt;color:#333}
+.ftok{border:1.2pt solid #111;padding:.5mm 2mm;font-size:7.2pt;white-space:nowrap}
+.ftok b{margin-left:2mm;font-family:'DejaVu Sans Mono',monospace}
+.pf .pg{font-weight:bold;font-size:10pt;border:1.4pt solid #111;width:6.6mm;height:6.6mm;
+  display:flex;align-items:center;justify-content:center;border-radius:50%}
+.fig{display:block;height:auto}.icon{width:100%}
+.secbar{background:#111;color:#fff;font-size:8.4pt;font-weight:bold;letter-spacing:.13em;
+  padding:1mm 2.4mm;margin:2.4mm 0 1.6mm;text-transform:uppercase}
+.secbar:first-child{margin-top:0}
+.hero{display:flex;gap:5mm}.herol{flex:1.3}.heror{flex:1}
+.magn{position:absolute;right:12mm;top:24mm;width:11mm;opacity:.9}
+.big{font-size:38pt;line-height:.85;margin:0 0 .8mm;letter-spacing:-.025em;text-transform:uppercase}
+.sub2{margin:0 0 2.2mm;font-size:8pt;letter-spacing:.08em;text-transform:uppercase;font-weight:bold}
+.story p{margin:0 0 1.6mm;text-align:justify;font-size:9.5pt;hyphens:auto}
+.story p b{background:#111;color:#fff;padding:0 .8mm}
+.lic{border:2.2pt solid #111;padding:2.4mm 2.8mm}
+.lich{font-size:7.6pt;letter-spacing:.2em;font-weight:bold;border-bottom:1.2pt solid #111;
+  padding-bottom:1mm;margin-bottom:1.6mm}
+.licr{font-size:8.4pt;margin-bottom:1.2mm}
+.licgoose{margin:1.4mm 0}.licgoose .g{width:74%}
+.licnote{font-size:7.4pt;background:#ececec;padding:1.4mm;border:1pt solid #111}
+.rulebox{margin-top:2.4mm;border:1.2pt dashed #111;padding:2mm}
+.rulebox b{display:block;letter-spacing:.13em;font-size:7.8pt;margin-bottom:.8mm}
+.rulebox p{margin:0;font-size:8.8pt}
+table{border-collapse:collapse;width:100%}
+.facts th{width:19mm;text-align:left;font-size:8.4pt;vertical-align:top;white-space:nowrap;
+  font-family:'DejaVu Sans Mono',monospace}
+.facts td{padding:.55mm 0;border-bottom:.7pt solid #ccc;font-size:8.5pt;text-align:left}
+.facts.small td,.facts.small th{font-size:7.9pt}
+.grid,.kv,.rtable{border:1.2pt solid #111}
+.grid td,.grid th,.kv td,.kv th{border:.7pt solid #111;padding:.8mm 1.1mm;font-size:8.2pt}
+.grid th{background:#111;color:#fff;font-size:7.6pt}
+.grid .cell{height:6mm}.grid .w1{width:34mm}.grid .w2{width:32mm}
+.grid.tokentable td{height:7.2mm}
+.tokentable .tn{width:15mm;background:#fff;color:#111}
+.tokentable .tkey{width:34mm;font-weight:bold;font-size:7.6pt}
+.gtable td{height:8.4mm}.gtable .nm{background:#fff;color:#111;text-align:left;width:30mm;font-size:8.2pt}
+.gtable .cn{width:12mm}
+.legend-t{border:none;margin-top:.8mm}.legend-t th{background:#fff;color:#111;width:5mm;font-size:7.4pt}
+.legend-t td{text-align:left;font-size:7.2pt;font-weight:normal;border:none;padding:.5mm 0}
+.kv th{width:10mm;background:#ececec;color:#111;font-size:7pt;text-transform:uppercase}
+ul,ol{margin:.5mm 0 .5mm 4.6mm;padding:0}li{margin-bottom:.8mm}
+.task{display:block}
+.thead{display:flex;align-items:center;gap:2.2mm;border:1.8pt solid #111;padding:1mm 2.2mm;
+  margin-bottom:2mm;background:#111;color:#fff}
+.thead .tnum{background:#fff;color:#111;border-radius:50%;width:6.6mm;height:6.6mm;flex:0 0 6.6mm;
+  display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:10pt}
+.thead h3{margin:0;font-size:13pt;flex:1;text-transform:uppercase;letter-spacing:-.01em;color:#fff}
+.thead .stars{font-size:8.6pt;white-space:nowrap}
+.thead .stars em{font-style:normal;font-size:6.6pt;display:block;text-align:right;opacity:.8}
+.lead{margin:0 0 1.8mm;font-size:9pt}.lead.small2{font-size:8.2pt}
+.hint,.hintbox{font-size:8pt;border:1pt dashed #111;padding:1.4mm 2mm;margin:1.2mm 0}
+.hint b,.hintbox b{letter-spacing:.13em;font-size:7.2pt}
+.harder{margin-top:2mm;border:1.2pt solid #111;padding:1.6mm 2.2mm;font-size:8.2pt}
+.harder b{letter-spacing:.15em;font-size:7.4pt}
+.cap{font-size:7.4pt;margin:1mm 0 0;color:#333}
+.qbox{border:1.2pt solid #111;padding:1.8mm 2.2mm}
+.qbox>b{display:block;letter-spacing:.09em;font-size:7.8pt;margin-bottom:.8mm;text-transform:uppercase}
+.qbox .tiny{display:block;font-size:7.6pt;margin:1.2mm 0 .6mm}
+.wl{border-bottom:1pt dotted #666;height:5.8mm}
+.tiny,.small2{font-size:7.6pt}
+.row2{display:flex;gap:4mm;align-items:flex-start}.row2>*{flex:1}
+.row2.tight{margin-top:2.2mm}
+.row3{display:flex;gap:2.6mm;margin-top:2.2mm;align-items:flex-start}.row3>*{flex:1}
+.tokbox{border:2.2pt solid #111;padding:1.8mm 2.4mm;align-self:flex-start;min-width:42mm}
+.tokbox .tk{display:block;font-size:7.2pt;letter-spacing:.17em;font-weight:bold}
+.tokbox .tv{font-size:8.6pt;margin-top:1.2mm;display:block}
+.bs{letter-spacing:.1em;font-family:'DejaVu Sans Mono',monospace;font-size:12pt}
+.cards{display:flex;gap:2.2mm}
+.card{flex:1;border:1.4pt solid #111;padding:1.4mm}
+.chead{display:flex;gap:1.2mm;align-items:flex-start;border-bottom:1pt solid #111;padding-bottom:1mm}
+.chead .cno{background:#111;color:#fff;border-radius:50%;width:5mm;height:5mm;flex:0 0 5mm;
+  display:flex;align-items:center;justify-content:center;font-size:8pt;font-weight:bold}
+.chead b{font-size:8.2pt}.chead .role{font-size:7pt;color:#333}
+.mugwrap{width:14mm;margin-left:auto}.mugwrap .mug{width:100%}
+.look{font-size:7.2pt;margin:1mm 0}
+.says{font-size:7.2pt;margin-top:1.2mm}
+.says>b{letter-spacing:.13em;font-size:6.8pt}
+.says ol{margin:.5mm 0 0 3.6mm}.says li{margin-bottom:.7mm}
+.cams{display:flex;flex-wrap:wrap;gap:2mm 2.6mm;margin-top:.8mm}
+.cam{flex:0 0 31%;margin:0;position:relative;padding-top:2mm}
+.cam .camno{position:absolute;top:0;left:0;background:#111;color:#fff;width:5.4mm;height:5.4mm;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:7.6pt;
+  font-weight:bold;z-index:2}
+.cam figcaption{font-size:6.8pt;margin-top:.6mm;color:#222;min-height:7mm}
+.ord{display:flex;gap:.8mm;margin-top:1.2mm;flex-wrap:wrap}
+.ordbox{border:1.1pt solid #111;width:8.6mm;text-align:center;font-size:7.6pt}
+.ordbox b{display:block;background:#111;color:#fff;font-size:6.6pt}
+.ordbox i{display:block;height:4.2mm}
+.fpmatch{display:flex;gap:2.6mm;align-items:center;margin:1.6mm 0}
+.fpcolumn{flex:1}
+.fprow{display:flex;align-items:center;gap:1.4mm;border-bottom:.7pt dotted #999;padding:.5mm 0}
+.fprow .fig{width:14mm;flex:0 0 14mm}
+.fpid{background:#111;color:#fff;width:5mm;height:5mm;border-radius:50%;font-size:7.6pt;
+  display:flex;align-items:center;justify-content:center;font-weight:bold;flex:0 0 5mm}
+.fpwhere{font-size:7pt}.fpdots{font-size:14pt;font-weight:bold;flex:0 0 6mm;text-align:center}
+.locks{display:flex;gap:1.6mm;justify-content:space-between}
+.lockcell{text-align:center;flex:1}.lockcell .fig{width:25mm;margin:0 auto}
+.lcap{display:block;font-size:6.4pt;letter-spacing:.02em}
+.keysrow{display:flex;gap:.6mm 2mm;flex-wrap:wrap;margin-top:1.4mm}
+.keycell{width:32%}.keycell .fig{width:100%}
+.mykey .fig{width:72mm;margin:1mm auto}
+.bits td{text-align:center;font-family:'DejaVu Sans Mono',monospace}
+.paper{border:1.4pt solid #111;padding:1.8mm 2mm 2.4mm;margin-top:1.6mm;background:#fff;
+  box-shadow:1.6mm 1.6mm 0 #ddd}
+.paper .papertop{font-size:6.6pt;letter-spacing:.05em;border-bottom:.7pt dashed #111;
+  padding-bottom:.7mm;margin-bottom:1.4mm;font-family:'DejaVu Sans Mono',monospace}
+.pigpen{width:100%}.legend{width:100%;margin-bottom:1mm}
+.writegrid{margin:1.2mm 0}.wrow{display:flex;gap:.6mm;margin-bottom:.6mm}
+.wc{width:4.9mm;height:5.4mm;border:.9pt solid #111;flex:0 0 4.9mm}
+.wordline{display:flex;gap:1.2mm;margin:1.4mm 0}
+.wb{width:8mm;height:10mm;border:1.4pt solid #111;flex:0 0 8mm}
+.anag{margin-top:.6mm}
+.anrow{display:flex;align-items:center;gap:1.8mm;border-bottom:.7pt dotted #999;padding:.9mm 0}
+.anno{background:#111;color:#fff;width:5mm;height:5mm;border-radius:50%;font-size:7.6pt;
+  display:flex;align-items:center;justify-content:center;font-weight:bold;flex:0 0 5mm}
+.scr{font-weight:bold;font-size:10pt;letter-spacing:.05em;width:25mm}
+.aboxes{display:flex;gap:.6mm;flex:1}
+.ab{width:5.4mm;height:6.4mm;border:1pt solid #111;flex:0 0 5.4mm}
+.afind{font-size:7pt;text-align:right}.afind i{font-style:normal;letter-spacing:.06em}
+.odds{margin-top:.4mm}
+.oddrow{display:flex;align-items:center;gap:2mm;padding:.7mm 0;border-bottom:.7pt dotted #999}
+.chips{display:flex;gap:1.4mm;flex-wrap:wrap}
+.chip{border:1.1pt solid #111;border-radius:3.2mm;padding:.4mm 2.2mm;font-size:8.2pt}
+.calc{font-size:7.8pt;margin-top:1mm}
+.ul{display:inline-block;border-bottom:1pt solid #111;min-width:16mm}
+.ul.full{display:block;height:4.6mm}
+.brkbox{border:1.4pt solid #111;padding:1.8mm;margin-bottom:2mm}
+.brkbox p{margin:.6mm 0 1.2mm}
+.brkrow{display:flex;align-items:center;gap:2.2mm;border-top:.7pt dotted #999;padding:.7mm 0}
+.brkrow .sym{width:10mm;flex:0 0 10mm}
+.brkn{font-size:7.8pt;width:24mm}.brka{font-size:8.4pt}
+.verdict{border:2.4pt solid #111;padding:2.4mm 2.8mm;position:relative}
+.vhead{font-size:9pt;letter-spacing:.22em;font-weight:bold;border-bottom:1.4pt solid #111;
+  padding-bottom:1mm;margin-bottom:1.6mm}
+.vrow{display:flex;align-items:flex-end;gap:2mm;margin-bottom:2mm;font-size:8.2pt}
+.vrow span{width:34mm;font-size:7.2pt;letter-spacing:.09em;font-weight:bold}
+.vrow i{flex:1;border-bottom:1pt solid #111;height:4.6mm;display:block}
+.vstamp{position:absolute;right:2mm;bottom:12mm;width:22mm;opacity:.92;transform:rotate(-11deg)}
+.grade{font-size:8pt;border-top:1pt dashed #111;padding-top:1.2mm;margin-top:.6mm}
+.grade .stars{vertical-align:middle;margin:0 2mm}
+.epi{font-size:8.2pt;border:1.2pt dashed #111;padding:1.6mm 2.2mm;margin-top:1.8mm}
+.timeline{width:100%;margin-top:1mm}
+.stains,.boots,.map{width:100%}
+.rpage{width:210mm;background:#fff;margin:6mm auto;padding:12mm 14mm;page-break-after:always;
+  box-shadow:0 1px 10px #0004}
+@media print{.rpage{margin:0;box-shadow:none}}
+.rtitle{font-size:21pt;margin:0 0 2mm;text-transform:uppercase;letter-spacing:-.015em}
+.rlead{font-size:9.4pt;margin:0 0 3mm}
+.rtable th.pn{width:11mm;text-align:center;font-size:11pt}
+.rtable td{font-size:8.4pt;text-align:left;padding:1.4mm}
+.rtable hr{border:none;border-top:.7pt dashed #999;margin:1.4mm 0}
+.logic{font-size:8.8pt}.logic li{margin-bottom:1.8mm}
+.verdictbox{border:2.2pt solid #111;padding:2.6mm 3.4mm;margin-top:4mm}
+.verdictbox dt{font-weight:bold;letter-spacing:.1em;font-size:7.6pt;text-transform:uppercase;margin-top:1.6mm}
+.verdictbox dd{margin:.3mm 0 0;font-size:8.8pt}
+.rstory p{font-size:9.4pt}
+.tips li{font-size:8.4pt}
+.credits{display:flex;gap:4mm;align-items:center;margin-top:6mm;border-top:2.2pt solid #111;padding-top:2.6mm}
+.credits svg{width:15mm;flex:0 0 15mm}
+
+body{background:#f2efe9}
+</style></head><body><div class="rpage">
+  <h1 class="rtitle">Řešení a ruka pro dospělého</h1>
+  <p class="rlead">Případ č. 13 — ZLATÁ HUSA. Tuhle část si <b>dítě
+  nesmí přečíst dřív, než odevzdá list 10</b>. Tiskni ji zvlášť
+  (Ctrl+P → stránky 1–3) nebo ji hned po vytištění přehni a sešpendli.</p>
+  <div class="secbar">ODPOVĚDI PO JEDNOTLIVÝCH LISTECH</div>
+  <table class="rtable"><tr><th class="pn">1</th><td class="pa"><b>Tři nesmysly:</b> (a) bláto ve stopách je <b>suché</b>, i když od
+        19:30 prší — stopa vznikla před deštěm, nebo bylo bláto nasucho vtisknuto
+        rukou; (b) zámek je <b>otevřený klíčem</b> a sklo je celé, což odpovídá
+        člověku s klíčem, ne vetřelci z okna; (c) každá šlépej je <b>stejně
+        hluboká a stejně dlouhá</b> — tak nikdo nechodí, to dělá ruka, která
+        tiskne gumák.<hr>Ptát se: „Kdy přestal pršet?“ — nikdy. „A kde je ve stopách voda?“</td></tr><tr><th class="pn">2</th><td class="pa">Čas <b>19:41</b> vyslovila <b>Tereza Kluková</b> — odešla prý se psem
+        zahradní brankou. Nedrží se: kamera 4 ukazuje ve stejnou chvíli
+        <b>psa bez vodítka a bez člověka</b> a ve 20:44 visí její zelený batoh
+        pořád na háčku 12.<hr>Klíče: 1 Peprná, 2 Kluková, 3 Páka a Hrachovec, 4 Páka (háček v dílně),
+        5 Hrachovec, 6 Peprná a Tučný. Od branky má klíč <b>Kluková</b>.</td></tr><tr><th class="pn">3</th><td class="pa">Pořadí snímků od nejstaršího: <b>2, 3, 7, 1, 5, 8, 4, 6</b>.<hr>Zrcadlová kamera 4 má ve skutečnosti <b>19:41</b> — je tedy úplně
+        nejstarší, ne nejnovější. A chybí u ní člověk: pes je bez vodítka.<hr>Nikdo nevynášel pytel ani tašku; branku v 19:55 zamkl zahradník visacím
+        zámkem a hlavní vchod byl od 20:41 zamčený. <b>Husa budovu neopustila.</b><hr>Okno krádeže: <b>20:06 – 20:38</b>
+        (kamera 1 zakrytá pláštěnkou).<hr>Alibi: Páka (kamera 3 v 20:12 i 20:34), Peprná (kamera 2 v 20:20,
+        pult do 20:20, 214 vstupenek), Tučný (kamera 2 v 20:20 a videohovor
+        20:15–20:35), Hrachovec (jediné dveře kanceláře hlídá kamera 2, ven
+        vyšel v 20:33 s náručí katalogů). <b>Bez alibia je jediná Kluková.</b></td></tr><tr><th class="pn">4</th><td class="pa"><b>A</b> (klika zvenku, SMYČKA) — k ničemu; sahne do ní dvě stě rukou
+        denně a typ sedí na Tučného i na návštěvu.<hr><b>C</b> (tělo zámku, VLNA) — vysvětlený: Páka čistěl vitrínu v 18:00
+        hadrem z vnitřní strany.<hr><b>B</b> (rub skla uvnitř, <b>VÍŘ</b>) — jediný skutečný důkaz. Dostane
+        se k němu ten, kdo vitrínu otevřel. VÍŘ má <b>Hrachovec i Kluková</b>,
+        tedy dva. Otisk sám nerozhoduje — to je v pořádku, rozhoduje až soubor.<hr>T4 = <b>VÍŘ</b></td></tr><tr><th class="pn">5</th><td class="pa">Dvojice klíč–zámek: <b>1–1, 2–2, 3–3, 4–4, 5–5, 6–6</b> (čísla odpovídají
+        profilu ozubení; ověř si to porovnáním tvarů, ne tím, že jsem to tak
+        napsal).<hr>Klíč 4 visel v dílně na háčku, zatímco byl všechen personál u přípitku —
+        <b>dostat se k němu mohl kdokoli</b>. Tenhle důkaz nerozhoduje nic.<hr>Sedmý klíč: zuby <b>V N V V V V</b> = <b>101111</b>
+        = 32 + 8 + 4 + 2 + 1 = <b>47</b> → skříňka
+        47 ve šatně.<hr>Proč ho nechala u vitríny: chtěla, abychom šli hledat skříňku —
+        a tím prozradila, že ví, která je její. Kdo uklízí a přesto nechá vzkaz,
+        chce být odhalen.<hr>T5 = <b>47</b></td></tr><tr><th class="pn">6</th><td class="pa">Vzkaz: <b>„HUSA JE STÁLE UVNITŘ U VCHODU KDE SE VĚŠÍ PLÁŠTENKY“</b>.<hr>Místnost: <b>ŠATNA</b> u hlavního vchodu (skříňky 1–60), souřadnice
+        <b>D1</b>.<hr>Vzkaz napsala, protože si chtěla pochutnat. Chtěla vyhrát sázku,
+        ne ukrást — a kdo nechává vzkaz, přeje si být odhalen.<hr>PRO ORLY: prázdná jsou poslední dvě místa rodiny „rohy“; použít je
+        by znamenalo, že by dvě písmena měla tentýž znak — a šifra by šla
+        luštit dvojím způsobem.<hr>T6 = <b>ŠATNA</b></td></tr><tr><th class="pn">7</th><td class="pa">Písmena na cestě: <b>Z P Ě T</b>
+        (T7 = <b>ZPĚT</b>).<hr>Říká jediné: nikam neunikla. Zloděj šel <b>zpět dovnitř</b>, dveřmi,
+        které kamera nevidí.<hr>Zadní dveře jsou ve slepém koutu za plakátem. Ví to každý, kdo tady
+        vede prohlídky — tedy <b>průvodkyně</b>. Host je nenajde, protože
+        za plakátem nic není vidět.<hr>Cesta měří 65 polí = <b>130 kroků</b>
+        (přepočet: 1 pole = 2 kroky; proměř si to pravítkem na vlastním tisku).</td></tr><tr><th class="pn">8</th><td class="pa">Přesmyčky: ROPE → <b>PERO</b> · ČÍLK → <b>KLÍČ</b> · APLU → <b>LUPA</b> ·
+        HOBAT → <b>BATOH</b> · SLUBER → <b>BRUSLE</b> · KLEPTANAS → <b>PLASTENKA</b>.<hr>U vitríny jsme našli: <b>pero, klíč a brusle</b>. Lupu má kurátor na
+        krku, batoh visí v šatně a pláštěnka zakryla kameru — ne ležela u vitríny.<hr>Eliminace: <b>paruka</b> u vitríny nebyla · <b>Ambrožová</b> tady
+        nepracuje · <b>slepý kout</b> je jediné místo bez kamery ·
+        <b>sklad</b> není východ z budovy.<hr>Skvrny mají průměr <b>48 mm</b> = <b>kolečko brusle</b>
+        (podpatek 12, hůl 18, kolo 200). Brusle má v muzeu jen jeden člověk
+        a ležely ve skříňce 47. T8 = <b>BRUSLE</b>.<hr>Stopy u okna: nikdo, kdo vyšel ven, nemůže zanechat <b>příliš suché
+        bláto</b> za deště, který trvá od 19:30; a nikdo nejde s <b>každým krokem
+        stejně dlouhým a stejně hlubokým</b>. Někdo tiskl gumáky pana Tučného
+        do prachu rukou — aby to vypadalo na vetřelce.</td></tr><tr><th class="pn">9</th><td class="pa">Zpráva: <b>SOBOTAKBRANA</b> = „<b>v sobotu k bráně</b>“ (T9).<hr>V sobotu má zámek svatbu, dveře jsou plné cizích lidí a zahradní
+        branka bývá odemčená. V pátek by husu nevynesla — kamery, zamčený
+        vchod, zamčená branka. Tak ji nechala dva dny ležet ve vlastní skříňce.<hr>Past: nikdo nechodí kolem brány, nikdo nevolá předem. Dva lidé uvnitř
+        otevřou skříňku 47 a počkají, až si pro husu přijde
+        sama.</td></tr><tr><th class="pn">10</th><td class="pa">ANO: sloupec 1 <b>pro každého</b> (proto nic neříká) · sloupec 2 jen
+         <b>Kluková</b> · sloupec 3 <b>Hrachovec a Kluková</b> ·
+         sloupec 4 jen <b>Kluková</b>.<hr>Počty ANO: Páka 1, Peprná 1, Tučný 1, Hrachovec 2, <b>Kluková 4</b>.<hr>Rozpor: v 19:41 prý odešla, ale ve 20:44 <b>zelený batoh s nálepkou
+         pořád visel na háčku 12</b>. Kdo odejde, batoh si vezme. Zůstala
+         v budově celou dobu a čekala za plakátem.<hr><b>ROZSUDEK:</b> Tereza Kluková, studentka-průvodkyně (16) · Zlatá husa · skříňka číslo 47 ve šatně, za pláštěnkami ·
+         v sobotu během svatby na zámku · motiv: sázka o pět set korun a chuť být
+         chytřejší než muzeum.</td></tr></table>
+</div><div class="rpage">
+  <h1 class="rtitle">Proč je to vyřešeno jednoznačně</h1>
+  <p class="rlead">Desetiletý skeptik má právo pochybovat. Tady je devět kol,
+  z nichž žádné se nedá obejít — a každé z nich má dítě v listech
+  k dispozici samo.</p>
+  <ol class="logic"><li><b>Okno krádeže je 20:06–20:38.</b> V 20:03 byla husa v zamčené vitríně, v 20:38 byla vitrína prázdná a mezi tím byla kamera 1 zakrytá. Jiná doba v úvahu nepřipadá.</li><li><b>Klíč 4 nerozhoduje.</b> Visel na háčku v dílně, zatímco všechen personál byl u přípitku. Kdokoli k němu mohl. Důkaz, který sedí na všechny, nerozhoduje nic — to je past č. 1.</li><li><b>Okno je divadlo.</b> Bláto je suché při dešti od 19:30, kroky jsou stejně dlouhé i stejně hluboké, gumáky pana Tučného stály u kavárny. Někdo tiskl cizí gumák rukou — past č. 2.</li><li><b>V okně krádeže nemá alibi jediná osoba.</b> Kamery drží Páku, Peprnou, Tučného (videohovor) i Hrachovce (jedny dveře, plná náruč v 20:33). Kluková není na žádném snímku.</li><li><b>Její 19:41 je lež.</b> Na zrcadlové kameře 4 je pes bez vodítka a nikdo u něj. A batoh zůstává na háčku 12 i ve 20:44.</li><li><b>Otisk uvnitř vitríny (VÍŘ)</b> sedí na Hrachovce i Klukovou — samo to nestačí, a je dobře, že ne. Otisky na klikě a na zámku jsou vysvětlené (denní sahání, úklid v 18:00) — past č. 3.</li><li><b>Kolečka 48 mm</b> sedí jen na jedny nohy: hůl 18, podpatek 12, kolo 200. Brusle má v muzeu jen jeden člověk a ležely ve skříňce 47.</li><li><b>Husa nemohla ven</b> (žádný pytel na kamerách, branka zamčená v 19:55 visacím zámkem, vchod v 20:41). Ležela uvnitř — potvrzuje to bludiště (ZPĚT) i vzkaz včelínem („stále uvnitř, kde se věší pláštěnky“). Skříňku určuje nezávisle binární kód na sedmém klíči: 47.</li><li><b>Termín vlastní operace</b> říká drátěná šifra nezávisle na všem ostatním: SOBOTA K BRÁNĚ.</li></ol>
+  <div class="verdictbox"><b>ROZSUDEK</b><dl>
+    <dt>Kdo</dt><dd>Tereza Kluková, studentka-průvodkyně (16)</dd>
+    <dt>Kde to bylo ukryto</dt><dd>skříňka číslo 47 ve šatně, za pláštěnkami</dd>
+    <dt>Kdy a kudy</dt><dd>v sobotu během svatby na zámku · zahradní brankou — klíč 2 má, v sobotu bývá odemčeno</dd>
+    <dt>Jak na to</dt><dd>Vzala z dílny klíč 4, dokud byl celý personál u přípitku. Zakryla kameru 1 pláštěnkou a za plakátem je slepý kout — o tom věděla jako průvodkyně. Po koberci dojela k vitríně na bruslích (kolečka jsou tichá a nezanechají šlépeje, jen kroužky), husu schowała za plakát a zadními dveřmi, které kamera nevidí, ji přesunula do své skříňky 47. Okno a bláto nastražila gumáky pana Tučného, aby to vypadalo na vetřelce z venku.</dd>
+    <dt>Proč</dt><dd>Vsadila se s kamarádem o pět set korun, že unese Zlatou husu a nechá vzkaz, který nikdo neluští. Chtěla ji vrátit sama, až bude jistá, že ji nikdo nečeká.</dd>
+    <dt>Co ji zradilo</dt><dd>Její jediná chyba: neodešla. Zelený batoh s nálepkou jí zůstal viset na háčku 12 — a kamera ho tam zachytila i ve 20:44, tedy poté, co prý odešla.</dd></dl></div>
+</div><div class="rpage">
+  <h1 class="rtitle">Jak to skončilo a jak to hrát</h1>
+  <div class="secbar">Epilog — přečti nahlas, až dítě odevzdá rozsudek</div>
+  <div class="story rstory"><p>V sobotu ve 14:20 se u zámecké brány zastavilo kolo s batohem. Tereza přišla na pozvání, které samo bylo napsané šifrou — aby si prý mohla prohlédnout husu ještě naposledy, než ji dají do trezoru.</p><p>Nikdo na ni nemluvil. Jen ji požádali, ať otevře skříňku číslo 47, že si tam paní kurátorka chce vzít zapomenutou šálu.</p><p>Ve skříňce ležela Zlatá husa zabalená v šedé pláštěnce, vedle ní brusle s otěrem koleček přesně 48 mm a rozepsaný vzkaz: „Vydržela jsem týden. Vy ne, že ne?“</p><p>Husa se vrátila do vitríny v pondělí. Zámečník Páka jí vyměnil zámek na kód a přibyla pátá kamera — přímo na slepý kout za plakátem. Tereza dostala trest, jaký si skoro sama vybrala: měsíc nesmí vést prohlídky a místo toho musí každé úterý vodit mateřskou školu a vysvětlovat pětiletým dětem, proč se nekrade. Kamarád jí prohraných pět set korun nikdy nevrátil.</p></div>
+  <div class="secbar">RADY PRO DOSPĚLÉHO</div>
+  <ul class="tips"><li><b>Tisk.</b> Otevři soubor v prohlížeči, Ctrl+P, formát A4, okraje „Žádné“, měřítko 100 %, barvy „Odstíny šedi“. Grafika je záměrně černobílá — listy jsou levné na tisk a dají se vybarvovat.</li><li><b>Pomůcky.</b> Tužka, guma, <b>pravítko</b> (měření stop, počítání polí v bludišti) a kousek zrcátka nebo tmavý displej mobilu (zrcadlová kamera). Nůžky ani lepidlo nebude potřebovat.</li><li><b>Pořadí.</b> Listy jdou za sebou. List 1 je nutné číst první — bez půdorysu se nedá vyluštit list 6 ani 7. Listy 8 a 9 si může prohodit, na sobě nejsou.</li><li><b>Kdy pomoci.</b> Když někde visí déle než pět minut, ptej se otázkou, ne odpovědí. „Co bys viděl, kdybys ten snímek obrátil?“ funguje líp než „je to 19:41“.</li><li><b>Tři úlohy jsou záměrně nad hranici</b> (včelín, dráty, logická tabulka). Dospělý u nich může držet ruku — na listu 9 to je dokonce napsané v zadání („dva dráty jsou přepálené, tady máš poznámku“).</li><li><b>Chceš to hrát znovu?</b> Data případu jsou v <code>build/case_data.py</code> na jednom místě. Přepiš jméno zloděje, číslo skříňky nebo vzkazy a spusť <code>python3 build/build_all.py</code> — vygeneruje se celá kniha i řešení, takže příště nevíš, kde je zakopaný pes.</li></ul>
+  <div class="credits"><svg class="fig icon" viewBox="0 0 58 58" width="100%" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><path d="M29.0 2.32 L55.099999999999994 11.600000000000001 V31.900000000000002 C55.099999999999994 46.400000000000006 43.5 53.36 29.0 56.26 C14.5 53.36 2.9000000000000004 46.400000000000006 2.9000000000000004 31.900000000000002 V11.600000000000001 Z" fill="#ffffff" stroke="#111111" stroke-width="2.0300000000000002"/><polygon points="29.0,19.7 31.8,26.9 39.5,27.3 33.5,32.2 35.5,39.7 29.0,35.5 22.5,39.7 24.5,32.2 18.5,27.3 26.2,26.9" fill="#111111"/><text x="29.0" y="51.0" font-family="'Trebuchet MS','DejaVu Sans',Verdana,sans-serif" font-size="8.7" font-weight="bold" text-anchor="middle" fill="#111111">DETEKTIV</text></svg>
+    <div><b>ZLATÁ HUSA</b> · Detektivní pracovní listy · 10 stran · věk 9–11<br>
+    <span class="tiny">Případ je smyšlený. Zlatá husa existuje jen ve Stříbrných
+    Hamrech, které taky neexistují. Výtěžek putuje na razítka.</span></div></div>
+</div><script>
+function fit(){
+  document.querySelectorAll('.page').forEach(function(p){
+    p.style.transform=''; p.style.width='';
+    var over=p.scrollHeight-p.clientHeight;
+    if(over>1){
+      var s=Math.max(0.70,(p.clientHeight-2)/p.scrollHeight);
+      p.style.transformOrigin='top left';
+      p.style.transform='scale('+s.toFixed(4)+')';
+      p.style.width=(210/s).toFixed(2)+'mm';
+    }
+  });
+}
+window.addEventListener('load',fit);
+window.addEventListener('resize',function(){clearTimeout(window.__t);window.__t=setTimeout(fit,250)});
+</script></body></html>
